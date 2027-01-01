@@ -41,7 +41,7 @@ The task involves opening a new Jupyter Notebook file, running a script to perfo
 ```
 
 - Run the new notebook file from within VSC.
-- Save the notebook file in the code folder within the working directory using the specified outome variable as the filename (e.g. wealth.ipynb)
+- Save the notebook file in the code folder within the working directory using the specified outcome variable as the filename (e.g. wealth.ipynb)
 
 Verify the expected `.ipynb` file exists in `code\` before reporting the task as complete.
 
@@ -58,6 +58,7 @@ Verify the expected `.ipynb` file exists in `code\` before reporting the task as
 ## Enable CLAUDE to create / edit notebook files in VSC
 
 - `.claude\settings.json` (project-level) has been created with permissions allowing Claude to Read/Write/Edit any file under `C:\CLAUDE\Projects\Project10\`, create directories under the project, and run `python`, `jupyter`, and `pip install` commands without prompting each time.
+- The file must be valid JSON, otherwise none of its rules load. Write file rules as `Edit(//c/CLAUDE/Projects/Project10/**)`; any backslash in a rule must be doubled (`\\`). Check with `python -m json.tool .claude/settings.json`.
 
 ### How notebook execution was actually performed
 
@@ -157,6 +158,8 @@ git commit -m "Message"    # commit
 git push                   # upload to GitHub
 ```
 
+Run `git fetch` then `git status -sb` before committing. If it shows `behind`, run `git merge --ff-only origin/main` first (e.g. after editing the README on the GitHub website).
+
 ### What is tracked
 
 - Tracked: `code\` (Jupyter notebooks), `output\` (logs, tables, figures), `examples\` (example notebooks), `CLAUDE.md`, `.gitignore`
@@ -171,7 +174,7 @@ git push                   # upload to GitHub
 
 ## Additions to CLAUDE.md
 
-Please add any settings necessary to complete this task to the CLAUDE.md file so that claude can create/edit files and perform common filesystem operations such as creating directories without repeatedly asking you. Please add steps necessary to perform task in the CLAUDE.file
+Please add any settings necessary to complete this task to the CLAUDE.md file so that claude can create/edit files and perform common filesystem operations such as creating directories without repeatedly asking you. Please add steps necessary to perform task in the CLAUDE.md file
 
 ## Examples
 
